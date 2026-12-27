@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5c46">
+<title>تلقين القرآن</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css?v=32">
+</head>
+<body>
+
+<div id="splash" aria-hidden="false">
+  <div class="sp-wrap">
+    <div class="sp-name">صدقة جارية</div>
+    <img class="sp-img" src="images/sadaqah-card.jpg" alt="صدقة جارية على روح المرحوم الحاج محمود عبده أحمد الشطوى">
+    <div class="sp-ded">صدقة جارية على روح المرحوم الحاج محمود عبده أحمد الشطوى</div>
+    <div class="sp-dua">اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسّع مدخله، واغسله بالماء والثلج والبرد، ونقّه من الخطايا كما يُنقّى الثوب الأبيض من الدنس، وأبدله دارًا خيرًا من داره، وأهلًا خيرًا من أهله، وأدخله الجنة، وأعذه من عذاب القبر ومن عذاب النار.</div>
+    <button class="sp-go" id="spGo">ابدأ التلاوة</button>
+  </div>
+</div>
+
+<header class="top">
+  <button class="tbtn" id="btnIndex" aria-label="فهرس السور">فهرس</button>
+  <div class="tinfo">
+    <div class="ttitle" id="pageTitle">المصحف</div>
+    <div class="tsub" id="pageSub">صفحة ١</div>
+  </div>
+  <button class="tbtn" id="btnSet" aria-label="الإعدادات">إعدادات</button>
+</header>
+
+<div class="tabs">
+  <button class="tab on" id="tabMushaf">المصحف</button>
+  <button class="tab" id="tabTalqeen">التلقين</button>
+</div>
+<div id="sectbar" class="sectbar"></div>
+
+<main id="stage">
+  <div id="dlbar" class="dlbar" hidden></div>
+  <div id="mushaf" class="mushaf"><div id="pgA" class="mpg"></div><div id="pgB" class="mpg hide"></div></div>
+</main>
+
+<div id="abar" class="abar talqeen-only" aria-hidden="true">
+  <div class="abar-ref" id="abarRef">—</div>
+  <div class="abar-btns">
+    <button class="ab primary" id="btnPlay">شغّل الآية</button>
+    <button class="ab" id="btnTalqeen">تلقين</button>
+    <button class="ab ok" id="btnMark">✓ حفظتها</button>
+  </div>
+</div>
+
+<nav class="pager">
+  <button id="btnPrev" class="pg" aria-label="الصفحة السابقة">‹</button>
+  <div class="pgmid" id="pgInfo">١ / ٦٠٤</div>
+  <button id="btnNext" class="pg" aria-label="الصفحة التالية">›</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<div id="sheet" class="sheet" aria-hidden="true">
+  <div class="sheet-in">
+    <div class="sheet-head"><span id="sheetTitle">فهرس السور</span><button id="sheetClose" class="x">×</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<audio id="audio" preload="auto" playsinline webkit-playsinline></audio>
+<audio id="audio2" preload="none" playsinline webkit-playsinline></audio>
+
+<div id="sbar" class="sbar mushaf-only" hidden>
+  <span class="sbar-t" id="sbarTitle">—</span>
+  <button class="sbar-b" id="sbarToggle" aria-label="تشغيل/إيقاف">⏸</button>
+  <button class="sbar-b" id="sbarStop" aria-label="إغلاق">✕</button>
+</div>
+
+<script src="data/bundle.js?v=32"></script>
+<script src="js/app.js?v=32"></script>
+</body>
+</html>

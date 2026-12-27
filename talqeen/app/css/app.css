@@ -1,0 +1,182 @@
+:root{
+  --bg:#f6f0e2; --paper:#fffdf6; --ink:#1a1200; --green:#0f5c46; --green2:#17795c;
+  --gold:#b98d2e; --gold2:#e6c76a; --line:#e6dcc4; --shadow:0 6px 18px rgba(20,60,45,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Noto Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+/* top bar */
+.top{
+  display:flex; align-items:center; gap:8px; padding:8px 10px;
+  padding-top:calc(8px + env(safe-area-inset-top));
+  background:linear-gradient(180deg,#0f5c46,#127056); color:#fff; box-shadow:var(--shadow); z-index:5;
+}
+.tinfo{flex:1;text-align:center;line-height:1.25}
+.ttitle{font-weight:700;font-size:15px}
+.tsub{font-size:11px;opacity:.85}
+.tbtn{
+  background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:9px;
+  padding:7px 10px; font-size:12.5px; font-family:inherit; font-weight:600;
+}
+.tbtn:active{background:rgba(255,255,255,.28)}
+
+/* mushaf */
+#stage{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:6px 0 118px}
+.mushaf{
+  width:100%; max-width:560px; margin:0 auto; background:var(--paper); position:relative;
+  border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow);
+  padding:10px 0; direction:rtl;
+  display:flex; flex-direction:column; min-height:calc(100vh - 200px);
+}
+.mpg{width:100%;display:flex;flex-direction:column;flex:1 0 auto;min-height:calc(100vh - 200px)}
+.mpg.hide{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
+.line{width:100%;padding:0 12px;line-height:1.95;font-size:19px;color:var(--ink);flex:0 0 auto}
+.line-ayah{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline}
+.line-ayah.justified{justify-content:space-between}
+.line-ayah.centered{justify-content:center;gap:.22em}
+.line-surah{text-align:center;line-height:0;padding:6px 8px}
+.line-surah img{width:100%;height:auto;display:block}
+.line-basmala{text-align:center;font-size:17px;line-height:1.9;color:#2a2113;padding:2px 0}
+.word{cursor:pointer;border-radius:5px;transition:background-color .12s}
+.word.sel{background:rgba(15,92,70,.16);box-shadow:inset 0 0 0 1px rgba(15,92,70,.25)}
+.word.done{background:rgba(185,141,46,.18)}
+.word.cur{background:rgba(23,121,92,.28)}
+
+/* action bar */
+.abar{
+  position:fixed; left:0; right:0; bottom:calc(50px + env(safe-area-inset-bottom));
+  background:#fff; border-top:1px solid var(--line); padding:8px 10px 10px;
+  box-shadow:0 -6px 18px rgba(20,60,45,.10);
+  transform:translateY(120%); transition:transform .18s ease; z-index:6;
+}
+.abar.on{transform:translateY(0)}
+.abar-ref{font-size:12px;color:#6b5f45;text-align:center;margin-bottom:6px;font-weight:600}
+.abar-btns{display:flex;gap:7px}
+.ab{
+  flex:1; border:1px solid var(--line); background:#f8f4e8; color:var(--green);
+  border-radius:11px; padding:11px 6px; font-family:inherit; font-weight:700; font-size:13px;
+}
+.ab.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.ab.ok{background:#fdf3dc;color:#8a6a12;border-color:#e9d49a}
+.ab:active{filter:brightness(.95)}
+.ab.rec{background:#8a2b2b;color:#fff;border-color:#8a2b2b}
+
+/* pager */
+.pager{
+  position:fixed;left:0;right:0;bottom:0;z-index:7;
+  display:flex;align-items:center;gap:10px;background:#0f5c46;color:#fff;
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+}
+.pg{
+  width:52px;height:38px;border:0;border-radius:10px;background:rgba(255,255,255,.15);
+  color:#fff;font-size:22px;line-height:1;font-family:inherit
+}
+.pgmid{flex:1;text-align:center;font-size:12.5px;opacity:.92}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);
+  background:rgba(20,40,32,.94);color:#fff;padding:9px 14px;border-radius:10px;
+  font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:30;max-width:88%;text-align:center
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* sheet */
+.sheet{position:fixed;inset:0;background:rgba(10,25,20,.45);opacity:0;pointer-events:none;transition:.18s;z-index:40;display:flex;align-items:flex-end}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet-in{width:100%;max-height:82%;background:#fffdf6;border-radius:16px 16px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:.22s}
+.sheet.on .sheet-in{transform:translateY(0)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700;color:var(--green)}
+.x{border:0;background:#f1ebda;color:#6b5f45;width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1}
+.sheet-body{overflow-y:auto;padding:6px 10px 16px}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:11px 8px;border-bottom:1px solid #f0e9d6;font-size:14px}
+.srow:active{background:#f7f2e2}
+.srow .n{color:#9a8b62;font-size:12px}
+.chips{display:flex;gap:8px;padding:10px 8px 4px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#f8f4e8;color:var(--green);border-radius:20px;padding:8px 14px;font-size:13px;font-family:inherit;font-weight:700}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.slabel{padding:12px 8px 2px;font-size:12px;color:#8a7c58;font-weight:700}
+
+/* splash — صدقة جارية */
+#splash{position:fixed;inset:0;z-index:99;background:#f7f1e4;display:flex;align-items:center;justify-content:center;
+  padding:18px;overflow-y:auto;transition:opacity .35s ease}
+#splash.hide{opacity:0;pointer-events:none}
+.sp-wrap{width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.sp-name{font-size:22px;font-weight:800;color:var(--green);letter-spacing:.5px}
+.sp-img{width:78vmin;max-width:86vw;max-height:46vh;object-fit:contain;border-radius:12px;
+  box-shadow:0 10px 26px rgba(20,60,45,.18);background:#fff}
+.sp-ded{font-size:15px;font-weight:700;color:#6b4f14;line-height:1.75;padding:0 6px}
+.sp-dua{font-size:13px;color:#4a3f2a;line-height:1.95;padding:0 8px;max-height:26vh;overflow-y:auto}
+.sp-go{background:var(--green);color:#fff;border:0;border-radius:26px;padding:13px 34px;font-family:inherit;
+  font-size:15px;font-weight:700;box-shadow:0 6px 16px rgba(15,92,70,.28)}
+.sp-go:active{background:var(--green2)}
+
+/* شريط تحميل التطبيق (ويب فقط) */
+.dlbar{width:100%;max-width:560px;margin:8px auto 6px;padding:0 8px;display:flex;flex-direction:column;gap:8px}
+.dlbar .dl-a{display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;border-radius:16px;
+  padding:11px 14px;text-decoration:none;box-shadow:0 8px 20px rgba(15,92,70,.20)}
+.dlbar .dl-a:active{background:var(--green2)}
+.dlbar .dl-ic{width:34px;height:34px;flex:0 0 auto;border-radius:12px;background:rgba(255,255,255,.16);
+  display:flex;align-items:center;justify-content:center;font-size:17px}
+.dlbar .dl-t{flex:1;min-width:0;text-align:start}
+.dlbar .dl-t b{display:block;font-size:14px;font-weight:700}
+.dlbar .dl-t span{display:block;font-size:11px;color:#d6ede4;margin-top:2px}
+.dlbar .dl-ios{background:#f8f4e8;border:1px solid var(--line);color:var(--green);border-radius:16px;
+  padding:10px 14px;font-family:inherit;font-size:12.5px;font-weight:700;text-align:start}
+.ios-steps{display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.ios-step{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;font-size:13px;color:#2b3b34;line-height:1.8}
+.ios-step .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+
+/* شريط «اسمع السورة» (خالد الجليل) */
+.sbar{position:fixed;left:0;right:0;z-index:8;display:flex;align-items:center;gap:8px;
+  background:#123b30;color:#fff;padding:8px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.sbar-t{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar-b{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:10px;width:34px;height:34px;
+  font-size:15px;font-family:inherit;display:flex;align-items:center;justify-content:center}
+.sbar-b:active{background:rgba(255,255,255,.3)}
+.srow .splay{flex:0 0 auto;background:#f2ece0;border:1px solid var(--line);color:var(--green);
+  border-radius:10px;width:34px;height:30px;font-size:12px;font-family:inherit;margin-inline-start:8px}
+.srow .splay:active{background:var(--gold2)}
+
+/* hidden يجب إنه يخفي فعلًا (display:flex بيتغلّب على [hidden]) */
+.dlbar[hidden],.sbar[hidden]{display:none !important}
+body.sbar-on #stage{padding-top:var(--sbarh,52px)}
+/* تكبير الصفحة: تمرير أفقي ورأسي لو الصفحة كبرت عن الشاشة */
+#stage{overflow-x:auto;overflow-y:auto}
+#mushaf{transform-origin:top center}
+/* التكبير بالصباعين جوّه التطبيق، والسحب للتحريك */
+#stage{touch-action:pan-x pan-y}
+#mushaf{touch-action:pan-x pan-y}
+
+/* قسمين: المصحف / التلقين */
+.tabs{display:flex;gap:6px;padding:8px 10px 4px;background:var(--green)}
+.tab{flex:1;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:#fff;
+  border-radius:12px;padding:9px 6px;font-family:inherit;font-size:14px;font-weight:700}
+.tab.on{background:#fff;color:var(--green);border-color:#fff}
+.sectbar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#0d5140;color:#fff;flex-wrap:wrap}
+.sectbar .sb{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:6px 10px;
+  font-family:inherit;font-size:12.5px;font-weight:700}
+.sectbar .sb:active{background:rgba(255,255,255,.28)}
+.sectbar .sb-rec{flex:1;min-width:0;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sectbar .sb-z{display:flex;align-items:center;gap:4px}
+.sectbar .sb-z span{font-size:12px;min-width:38px;text-align:center;opacity:.95}
+body.mode-talqeen .mushaf-only{display:none !important}
+body.mode-mushaf .talqeen-only{display:none !important}
+.word.hl{background:rgba(243,201,107,.45);border-radius:4px}
+.word.hl-cur{background:rgba(23,121,92,.35);border-radius:4px}
+
+/* حول التطبيق */
+.about{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 4px 18px;text-align:center}
+.about-card{width:78vmin;max-width:86%;max-height:44vh;object-fit:contain;border-radius:12px;
+  box-shadow:0 8px 22px rgba(20,60,45,.16);background:#fff}
+.about-ded{font-size:15px;font-weight:800;color:#6b4f14;line-height:1.8}
+.about-dua{font-size:13px;color:#4a3f2a;line-height:1.95}
+.about-fatiha{font-size:16px;font-weight:800;color:var(--green);background:#f2ece0;border:1px solid var(--line);
+  border-radius:14px;padding:10px 18px}
+.about-app{font-size:12px;color:#8a7c58;font-weight:700}
