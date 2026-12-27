@@ -30,3 +30,4 @@ bash talqeen/scripts/build-apk.sh          # APK موقّع
 - `sadaqah-jariyah.apk` — النسخة القديمة الأولى.
 
 > المفتاح `keystore/hifz.jks` **مش** في الريبو (سر). من غيره مفيش تحديث للأبلكيشن.
+> فيه نسخة مشفّرة في `talqeen/android/keystore/hifz.jks.enc`، وكلمة السر في Vault باسم «talqeen APK signing key» — التفاصيل في `talqeen/android/keystore/README.md`.
